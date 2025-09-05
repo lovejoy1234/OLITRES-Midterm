@@ -3,86 +3,93 @@ const app = express();
 const port = 3001;
 
 const data = {
-  student: [
+  cars: [
     {
-      sid: "C20230223",
-      name: "Lovejoy Olitres",
-      program: "BSIT",
-      yearlevel: "3",
+      id: 1,
+      make: "Toyota",
+      mode: "Camry",
+      year: "2023",
+      color: "Silver",
+      quantity: "15",
+      dealer: "Toyota of Glendale",
     },
-    { sid: "C20230221", name: "Diana Brazil", program: "BSIT", yearlevel: "3" },
-    { sid: "C20230224", name: "Jolina Empon", program: "BSIT", yearlevel: "3" },
     {
-      sid: "C20230222",
-      name: "Camela Nalzaro",
-      program: "BSIT",
-      yearlevel: "3",
+      id: 2,
+      make: "Honda",
+      mode: "Civic",
+      year: "2024",
+      color: "Black",
+      quantity: "20",
+      dealer: "Honda Downtown",
     },
-    { sid: "C20230225", name: "Marjon Abgao", program: "BSBA", yearlevel: "4" },
-    { sid: "C20230227", name: "Mico Palco", program: "BSIT", yearlevel: "3" },
-    { sid: "C20230226", name: "Mark Brown", program: "BSTM", yearlevel: "2" },
-  ],
-
-  teachers: [
-    { tid: "20201653", name: "Jhesorly Laid", college: "ICT" },
-    { tid: "20201654", name: "Jerson Maneja", college: "ICT" },
-    { tid: "20201655", name: "Judyvie Novo", college: "ICT" },
-    { tid: "20201656", name: "Shane Ymata", college: "ICT" },
-    { tid: "20201657", name: "Manny Tomaquin", college: "ICT" },
+    {
+      id: 3,
+      make: "Ford",
+      mode: "F-150",
+      year: "2023",
+      color: "White",
+      quantity: "10",
+      dealer: "Ford Of North Hollywood",
+    },
+    {
+      id: 4,
+      make: "Chevrolet",
+      mode: "Tahoe",
+      year: "2024",
+      color: "Red",
+      quantity: "8",
+      dealer: "Chevy Malibu",
+    },
+    {
+      id: 5,
+      make: "Nissan",
+      mode: "Rogue",
+      year: "2023",
+      color: "Blue",
+      quantity: "12",
+      dealer: "Nissan of Burbank",
+    },
+    {
+      id: 6,
+      make: "BMW",
+      mode: "X5",
+      year: "2024",
+      color: "Gray",
+      quantity: "5",
+      dealer: "BMW of Enciento",
+    },
+    {
+      id: 7,
+      make: "Mercedes-Benz",
+      mode: "C-Class",
+      year: "2023",
+      color: "Black",
+      quantity: "7",
+      dealer: "MB of Bev Hills",
+    },
+    {
+      id: 8,
+      make: "Hyundai",
+      mode: "Elantra",
+      year: "2024",
+      color: "White",
+      quantity: "18",
+      dealer: "Hyundai of A",
+    },
   ],
 };
 
-app.use(express.json());
-app.get("/student/BSIT", (req, res) => {
-  const students = data.student;
-  res.status(200).json(BSIT_student);
+app.get("/api/developer", (req, res) => {
+  res.json({ developer: "Your Full Name Here" });
 });
 
-app.get("/students/", (req, res) => {
-  const students = data.student;
-  const program = data.program_thirdyear;
-});
-app.get("/student", (req, res) => {
-  res.status(200).json({ message: "Hello from express on port 3001" });
-});
-app.get("/student", (req, res) => {
-  res.status(200).json(data.students);
+app.get("/api/cars", (req, res) => {
+  res.json({ cars });
 });
 
-app.get("/teachers", (req, res) => {
-  res.status(200).json(data.teacher);
+app.get("/api/cars/latest", (req, res) => {
+  const car = cars.filter((car) => car.year === "2024");
+  res.json({ cars: latestCars });
 });
 
-app.get("/all", (req, res) => {
-  res.status(200).json("Hello World");
-});
-app.post("/students/", (req, res) => {
-  const newStudent = req.body;
-  data.students = [...data.students, newStudent];
-  res.status(200).json({ message: "student added succesfully" });
-});
-
-app.put("students/:id", (req, res) => {
-  const updateStudentData = req.body;
-  const index = data.student.findIndex((student = student.sid === id));
-  if (index === -1) {
-    return res.status(404).json({ message: "student id not found!" });
-  }
-
-  data.students[index].name = updateStudentData.name;
-  data.students[index].program = updateStudentData.program;
-  data.students[index].yearlevel = updateStudentData.yearlevel;
-
-  res.status(200).json(data.students[index]);
-});
-app.delete("/student/:id", (req, res) => {
-  const id = req.params.id;
-  const studentIndex = data.student.findIndex((student) => student.sid === id);
-  if (studentIndex === -1) {
-    return res.status(200).json({ message: "Succesfully Deleted!!" });
-  }
-});
-
-app.listen(port, () => {
-  console.log(`The server is listening on port http://localhost:${port}`);
-});
+app.get("/api/cars/:id");
